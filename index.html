@@ -40,6 +40,8 @@ input[type=range]{width:100%;accent-color:#38bdf8}
 .pb{height:8px;border-radius:99px;background:rgba(148,163,184,.18);overflow:hidden;margin-top:6px}.pb>i{display:block;height:100%;width:0;transition:width .5s,background .5s}
 #log{font-size:12px;line-height:1.7;color:#cbd5e1;min-height:84px}
 :root.conv{--bg:#1a0d10;--blue:#ff7a66;--green:#ffb066;--bd:255,90,70;--gd:255,150,90}html,body{transition:background .6s}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px}.chip{font-size:11px;font-weight:600;padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,.3);color:#64748b;transition:.3s}.chip.on{color:var(--green);border-color:rgba(var(--gd),.7);background:rgba(var(--gd),.14);box-shadow:0 0 10px rgba(var(--gd),.25)}.arw{color:#475569;font-size:11px}
+details summary{cursor:pointer;font-weight:600;color:var(--blue)}details ul{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -47,117 +49,137 @@ input[type=range]{width:100%;accent-color:#38bdf8}
 <section id="left">
   <div id="scene"></div><div id="tags"></div>
   <div class="bar" style="top:12px;left:12px;right:12px;justify-content:space-between">
-    <div class="g" style="padding:8px 12px"><div class="lbl">Digital Twin</div><div style="font-weight:600;font-size:14px">Smart Mobile Thermal Desorption · Offshore</div></div>
-    <div class="bar" style="position:static"><button class="btn" id="bDemo">✦ Demo</button><button class="btn" id="bStart">▶ Start Process</button><button class="btn on" id="bMode">Smart TD Mode</button></div>
+    <div class="g" style="padding:8px 12px"><div class="lbl">Digital Twin</div><div style="font-weight:600;font-size:14px">Smart Mobile Thermal Desorption · Offshore</div><div class="badge" style="display:inline-block;margin-top:6px;color:var(--blue);border-color:rgba(var(--bd),.6);background:rgba(var(--bd),.1)">Status: TRL 3 (konsep + simulasi) · Target pilot: TRL 6–7</div></div>
+    <div class="bar" style="position:static"><button class="btn" id="bDemo">✦ Demo</button><button class="btn" id="bStart">▶ Mulai Proses</button><button class="btn on" id="bMode">Mode Smart TD</button></div>
   </div>
   <div class="bar" style="bottom:12px;left:12px;right:12px">
     <div class="g" style="padding:6px;display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn s" data-v="0">Overview</button><button class="btn s" data-v="1">Rig</button><button class="btn s" data-v="2">TD Unit</button><button class="btn s" data-v="3">Slop Tank</button><button class="btn s" data-v="4">Refinery</button><button class="btn s" id="bRot">Auto-rotate</button><button class="btn s" id="bFol">Follow OSV</button><button class="btn s" id="bSnap">📷 Snapshot</button>
+      <button class="btn s" data-v="0">Ringkasan</button><button class="btn s" data-v="1">Rig</button><button class="btn s" data-v="2">Unit TD</button><button class="btn s" data-v="3">Tangki Slop</button><button class="btn s" data-v="4">Kilang</button><button class="btn s" id="bRot">Putar Otomatis</button><button class="btn s" id="bFol">Ikuti OSV</button><button class="btn s" id="bSnap">📷 Foto</button>
     </div>
-    <div class="g" style="padding:8px 10px;font-size:11px"><i class="dot" style="background:#8a5a2b"></i>Waste <i class="dot" style="background:#fbbf24"></i>Oil <i class="dot" style="background:#38bdf8"></i>Water <i class="dot" style="background:#9ca3af"></i>Solids</div>
+    <div class="g" style="padding:8px 10px;font-size:11px"><i class="dot" style="background:#8a5a2b"></i>Limbah <i class="dot" style="background:#fbbf24"></i>Recovered Oil <i class="dot" style="background:#38bdf8"></i>Air <i class="dot" style="background:#9ca3af"></i>Clean Solids</div>
   </div>
 </section>
 
 <section id="right">
   <div class="g">
-    <div class="row" style="margin-bottom:12px"><div class="ttl">Closed-Loop AI Control</div><div class="u" id="status"><i class="dot" style="background:#64748b"></i>Standby</div></div>
+    <div class="row" style="margin-bottom:12px"><div class="ttl">Kontrol AI Closed-Loop</div><div class="u" id="status"><i class="dot" style="background:#64748b"></i>Standby</div></div>
     <div class="c3">
-      <div><div class="lbl">Temperature</div><div class="val" id="tTemp">30</div><div class="u">°C</div></div>
-      <div><div class="lbl">Viscosity</div><div class="val" id="tVisc">45</div><div class="u">cP</div></div>
-      <div><div class="lbl">Water Content</div><div class="val" id="tWater">12</div><div class="u">%</div></div>
+      <div><div class="lbl">Suhu aktual</div><div class="val" id="tTemp">30</div><div class="u">°C</div></div>
+      <div><div class="lbl">Viskositas umpan</div><div class="val" id="tVisc">45</div><div class="u">cP</div></div>
+      <div><div class="lbl">Kadar air umpan</div><div class="val" id="tWater">12</div><div class="u">%</div></div>
     </div>
     <div style="margin-top:16px">
-      <div class="row" style="margin-bottom:4px"><span class="lbl">AI-Optimized Temp</span><b id="tgtVal" style="color:var(--blue);font-size:12px">380 °C</b></div>
-      <input type="range" id="slider" min="200" max="500" step="5" value="380"><div class="u" style="margin-top:2px">Target TPH &lt; 1% · setpoint computed by closed-loop AI</div>
-      <div class="row" style="margin:12px 0 4px"><span class="lbl">Throughput Capacity</span><b id="fdVal" style="color:var(--blue);font-size:12px">3.0 t/h</b></div>
+      <div class="row" style="margin-bottom:4px"><span class="lbl">Setpoint AI (adaptif)</span><span style="display:flex;gap:6px;align-items:center"><b id="tgtVal" style="color:var(--blue);font-size:12px">450 °C</b><button class="btn s on" id="bAuto">AI Otomatis: ON</button></span></div>
+      <input type="range" id="slider" min="400" max="550" step="5" value="450">
+      <div class="u" id="aiPlan" style="margin-top:2px">Setpoint adaptif 400–550 °C · default 450 °C · retensi 10–12 menit · target TPH &lt; 1%</div>
+      <div class="row" style="margin:12px 0 4px"><span class="lbl">Kapasitas throughput</span><b id="fdVal" style="color:var(--blue);font-size:12px">3,0 ton/jam</b></div>
       <input type="range" id="feed" min="2" max="4" step="0.5" value="3">
-      <div class="row" style="margin:12px 0 4px"><span class="lbl">Sea State</span><b id="seaVal" style="color:var(--blue);font-size:12px">Moderate</b></div>
+      <div class="row" style="margin:12px 0 4px"><span class="lbl">Kondisi laut</span><b id="seaVal" style="color:var(--blue);font-size:12px">Sedang</b></div>
       <input type="range" id="sea" min="0.3" max="2.5" step="0.1" value="1">
-      <div class="u" id="aiMsg" style="margin-top:4px">AI ready to regulate burner output automatically.</div>
+      <div class="u" id="aiMsg" style="margin-top:4px">AI siap mengatur burner secara otomatis (closed-loop).</div>
     </div>
   </div>
 
   <div class="g">
-    <div class="row" style="margin-bottom:8px"><div class="ttl">NPT &amp; Emission Tracker</div>
-      <div class="u"><i class="dot" style="background:#38bdf8"></i>NPT (h/day) &nbsp;<i class="dot" style="background:#4ade80"></i>CO₂ (t/day)</div></div>
+    <div class="row" style="margin-bottom:8px"><div class="ttl">Pelacak NPT &amp; Emisi</div>
+      <div class="u"><i class="dot" style="background:#38bdf8"></i>NPT (jam/hari) &nbsp;<i class="dot" style="background:#4ade80"></i>CO₂ (tCO₂/hari)</div></div>
     <canvas id="chart" style="width:100%;height:150px;display:block"></canvas>
     <div class="c2" style="margin-top:8px">
-      <div><div class="lbl">Current NPT</div><div class="val" style="color:var(--blue)" id="vNpt">6.6 h</div></div>
-      <div><div class="lbl">CO₂ Emissions</div><div class="val" style="color:var(--green)" id="vCo2">30 t</div></div><div><div class="lbl">NPT Reduction</div><div class="val" style="color:var(--blue)" id="vNptRed">0%</div><div class="u" id="vNptAv">NPT avoided: 0.0 h/day</div></div><div><div class="lbl">Emissions Reduced</div><div class="val" style="color:var(--green)" id="vCo2Red">0%</div></div>
+      <div><div class="lbl">NPT saat ini</div><div class="val" style="color:var(--blue)" id="vNpt">6,6</div><div class="u">jam/hari</div></div>
+      <div><div class="lbl">Emisi saat ini</div><div class="val" style="color:var(--green)" id="vCo2">30</div><div class="u">tCO₂/hari</div></div>
+      <div><div class="lbl">NPT avoided (kumulatif)</div><div class="val" style="color:var(--blue)" id="vNptAv">—</div><div class="u" id="vNptRate">jam</div></div>
+      <div><div class="lbl">Reduksi emisi</div><div class="val" style="color:var(--green)" id="vCo2Red">0%</div><div class="u">30 → 18 tCO₂/hari</div></div>
     </div>
+    <div class="u" style="margin-top:8px;font-size:11px">Estimasi skenario (net, termasuk energi pemanas unit TD) — perlu validasi pilot</div>
   </div>
 
   <div class="g gg">
-    <div class="row"><div class="ttl" style="color:var(--green)">Economic Impact</div><span class="u" id="eTag">Projected savings / day</span></div>
+    <div class="row"><div class="ttl" style="color:var(--green)">Dampak Ekonomi</div><span class="u">Smart TD vs Konvensional</span></div>
+    <div class="row" style="margin-top:8px"><span class="lbl">Skenario reduksi NPT</span><span style="display:flex;gap:4px"><button class="btn s on" data-sc="0">100% (dasar)</button><button class="btn s" data-sc="1">50%</button><button class="btn s" data-sc="2">25%</button></span></div>
     <div class="c3" style="margin-top:10px">
-      <div><div class="lbl">Est. Cost Savings</div><div class="val" id="eSav" style="font-size:20px">$0</div><div class="u">NPT + PPLI waste fees</div></div>
-      <div><div class="lbl">Payback Period</div><div class="val" id="ePay" style="font-size:20px;color:var(--blue)">0 Years</div><div class="u">CAPEX recovery</div></div>
-      <div><div class="lbl">Recovered Oil Revenue</div><div class="val" id="eRev" style="font-size:20px;color:#fbbf24">$0</div><div class="u">oil sales</div></div>
+      <div><div class="lbl" id="eLab1">Penghematan harian</div><div class="val" id="eSav" style="font-size:20px">$0</div><div class="u" id="eSub1">—</div></div>
+      <div><div class="lbl">Payback</div><div class="val" id="ePay" style="font-size:20px;color:var(--blue)">—</div><div class="u" id="ePaySub">—</div></div>
+      <div><div class="lbl">Pendapatan Recovered Oil &amp; Clean Solids</div><div class="val" id="eRev" style="font-size:20px;color:#fbbf24">—</div><div class="u" id="eRevSub">—</div></div>
     </div>
-    <div class="u" style="margin-top:8px;font-size:11px">Illustrative figures · scaled to throughput capacity</div>
+    <div class="c3" style="margin-top:12px">
+      <div><div class="lbl">Biaya harian</div><div class="val" id="eCost" style="font-size:14px">—</div></div>
+      <div><div class="lbl">Arus kas bersih bulanan</div><div class="val" id="eMonth" style="font-size:14px">—</div></div>
+      <div><div class="lbl">Akumulasi 12 bulan</div><div class="val" id="eY1" style="font-size:14px;color:var(--green)">—</div></div>
+    </div>
+    <div class="u" style="margin-top:8px;font-size:11px">Angka berbasis asumsi naskah · perlu validasi dengan data pilot</div>
   </div>
 
   <div class="g">
-    <div class="row"><div class="ttl">Compliance Monitor</div><span class="badge no" id="cBadge">STANDBY</span></div>
-    <div class="row" style="margin-top:10px"><span class="lbl">Residual oil on cuttings (TPH)</span><b id="tph" style="font-variant-numeric:tabular-nums">8.00%</b></div>
+    <div class="row"><div class="ttl">Monitor Kepatuhan</div><span class="badge no" id="cBadge">STANDBY</span></div>
+    <div class="row" style="margin-top:10px"><span class="lbl">Kadar minyak residual cuttings (TPH)</span><b id="tph" style="font-variant-numeric:tabular-nums">8,00%</b></div>
     <div class="pb"><i id="tphBar" style="background:#ff6b61"></i></div>
-    <div class="u" style="margin-top:6px">Discharge limit: &lt; 1% oil by weight (illustrative)</div>
+    <div class="u" style="margin-top:6px">Kadar minyak awal cuttings 8,00% (data ilustratif)</div>
+    <div class="u" style="margin-top:4px">Batas mutu Clean Solids untuk industri semen: TPH &lt; 1% (asumsi). Zero Discharge: tidak ada pembuangan ke laut.</div>
   </div>
 
   <div class="g gg">
-    <div class="ttl" style="color:var(--green);margin-bottom:12px">Output &amp; Logistics</div>
+    <div class="ttl" style="color:var(--green);margin-bottom:12px">Output Pemisahan</div>
     <div class="c2">
-      <div><div class="lbl">Recovered Oil</div><div class="val" style="color:#fbbf24" id="oil">0.0</div><div class="u">bbl</div></div>
-      <div><div class="lbl">Clean Solids</div><div class="val" style="color:#9ca3af" id="solids">0.0</div><div class="u">t ready to ship</div></div>
+      <div><div class="lbl">Recovered Oil</div><div class="val" style="color:#fbbf24" id="oil">0,0</div><div class="u">bbl</div></div>
+      <div><div class="lbl">Clean Solids</div><div class="val" style="color:#9ca3af" id="solids">0,0</div><div class="u">ton (ke pabrik semen)</div></div>
     </div>
-    <div class="row" style="margin-top:10px"><span class="lbl">Recovery Efficiency</span><b id="eff" style="color:var(--green)">—</b></div>
-    <svg viewBox="0 0 320 70" style="width:100%;margin-top:8px">
-      <path d="M30 48 Q 160 20 290 48" fill="none" stroke="rgba(74,222,128,.5)" stroke-width="2" stroke-dasharray="5 5"/>
-      <circle cx="30" cy="48" r="6" fill="#38bdf8"/><text x="30" y="66" font-size="10" fill="#94a3b8" text-anchor="middle">Slop Tank</text>
-      <rect x="280" y="40" width="20" height="16" rx="3" fill="#4ade80"/><text x="290" y="66" font-size="10" fill="#94a3b8" text-anchor="middle">Refinery</text>
-      <g><polygon points="-12,-3 12,-3 8,5 -8,5" fill="#fbbf24"/><rect x="-3" y="-9" width="6" height="6" fill="#e2e8f0"/>
-        <animateMotion dur="7s" repeatCount="indefinite" path="M30 40 Q 160 12 290 40" begin="indefinite" id="osvAnim"/></g>
-    </svg>
-    <div class="u" style="text-align:center" id="osvTxt">OSV awaiting cargo</div>
+    <div class="row" style="margin-top:10px"><span class="lbl">Efisiensi pemisahan minyak</span><b id="eff" style="color:var(--green)">—</b></div>
   </div>
 
   <div class="g gg">
-    <div class="ttl" style="color:var(--green);margin-bottom:10px">Sustainability &amp; Savings</div>
+    <div class="ttl" style="color:var(--green)">Rantai Pasok Recovered Oil (One Alliance Hulu–Hilir)</div>
+    <div class="chips" id="chips"><span class="chip">Rig (thermal desorption)</span><span class="arw">→</span><span class="chip">Slop tank / tangki portable (dek rig)</span><span class="arw">→</span><span class="chip">OSV backload (rutin)</span><span class="arw">→</span><span class="chip">Shore base</span><span class="arw">→</span><span class="chip">Kilang (co-processing)</span></div>
+    <div class="u" style="text-align:center;margin-top:8px" id="osvTxt">OSV menunggu backload</div>
+    <div class="u" style="margin-top:8px">Clean Solids → pabrik semen · Air → water treatment (didaur ulang)</div>
+    <div class="u" style="margin-top:6px">Recovered Oil dapat ditampung dan dikirim lewat backload OSV rutin, sehingga jadwal OSV tidak lagi menyebabkan NPT.</div>
+  </div>
+
+  <div class="g gg">
+    <div class="ttl" style="color:var(--green);margin-bottom:10px">Akumulasi Sesi (time-lapse ×120)</div>
     <div class="c2">
-      <div><div class="lbl">CO₂ Avoided</div><div class="val" style="color:var(--green)" id="sCo2">0.0</div><div class="u">t (this session)</div></div>
-      <div><div class="lbl">Cumulative Value</div><div class="val" style="color:#fbbf24" id="sCost">$0</div><div class="u">oil + NPT + carbon</div></div>
-      <div><div class="lbl">Waste Processed</div><div class="val" style="color:var(--blue)" id="sProc">0.0</div><div class="u">t · time-lapse ×120</div></div>
-      <div><div class="lbl">Runtime</div><div class="val" id="sTm">00:00</div><div class="u">mm:ss</div></div>
+      <div><div class="lbl">CO₂ avoided</div><div class="val" style="color:var(--green)" id="sCo2">—</div><div class="u">tCO₂ (estimasi)</div></div>
+      <div><div class="lbl">Cumulative Value</div><div class="val" style="color:#fbbf24" id="sCost">—</div><div class="u">NPT + disposal/logistik + Recovered Oil/Clean Solids</div></div>
+      <div><div class="lbl">Limbah diproses</div><div class="val" style="color:var(--blue)" id="sProc">—</div><div class="u">ton cuttings</div></div>
+      <div><div class="lbl">Waktu operasi</div><div class="val" id="sTm">00:00</div><div class="u">mm:ss</div></div>
     </div>
   </div>
 
   <div class="g">
     <div class="ttl" style="margin-bottom:8px">Before vs After</div>
-    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px 8px;font-size:12px;font-variant-numeric:tabular-nums">
-      <b class="lbl">Metric</b><b class="lbl" id="hC">Conventional</b><b class="lbl" id="hS">Smart TD</b>
-      <span>NPT</span><span>6.6 h</span><span>1.8 h</span>
-      <span>CO₂ Emissions</span><span>30 t/day</span><span>18 t/day</span>
-      <span>Oil Recovery</span><span>~71%</span><span>~96%</span>
-      <span>Residual TPH</span><span>&gt; 2.5%</span><span>&lt; 1%</span>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:6px 8px;font-size:12px;font-variant-numeric:tabular-nums">
+      <b class="lbl">Metrik</b><b class="lbl" id="hC">Konvensional</b><b class="lbl" id="hS">Smart TD</b>
+      <span>NPT (jam/hari)</span><span>6,6</span><span>1,2</span>
+      <span>Biaya operasional harian</span><span>$60.000</span><span>$13.000</span>
+      <span>Emisi (tCO₂/hari)</span><span>30</span><span>18 (estimasi)</span>
+      <span>Penanganan limbah</span><span>Diangkut OSV ke darat → PPLI</span><span>Diolah on-site; Recovered Oil → kilang; Clean Solids → pabrik semen</span>
+      <span>Efisiensi pemisahan minyak</span><span>tidak ada pengolahan on-site</span><span>95–97%</span>
+      <span>Payback</span><span>—</span><span>3,4 bulan (≈ 4 bulan)</span>
     </div>
   </div>
 
+  <details class="g"><summary>Asumsi (Bab 4.1–4.3)</summary><ul id="asumsi"></ul></details>
+
   <div class="g">
-    <div class="ttl" style="margin-bottom:6px">Event Log</div>
+    <div class="ttl" style="margin-bottom:6px">Log Kejadian</div>
     <div id="log"></div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="bReset">↺ Reset Session</button><button class="btn" id="bExp">⭳ Export Report</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="bReset">↺ Reset Sesi</button><button class="btn" id="bExp">⭳ Ekspor Laporan</button></div>
   </div>
-  <div class="u" style="text-align:center;font-size:11px;padding-bottom:8px">Shortcuts: S = Start · M = Mode · D = Demo · Simulation prototype, illustrative data</div>
+  <div class="u" style="text-align:center;font-size:11px;padding-bottom:8px">Prototipe simulasi — data ilustratif berbasis asumsi naskah (Bab 4.1–4.3); bukan hasil eksperimen.<br>Pintasan: S = Mulai/Hentikan · M = Mode · D = Demo</div>
 </section>
 </div>
 
 <script>
 const $=id=>document.getElementById(id),rnd=(a=1)=>(Math.random()-.5)*a,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),V=(x,y,z)=>new THREE.Vector3(x,y,z);
-const S={run:false,smart:true,target:380,temp:30,visc:45,water:12,oil:0,wat:0,solids:0,runT:0,npt:6.6,co2:30,hN:[],hC:[],mk:0,tph:8,sav:0,cost:0,stab:false,ok:false,hot:false,feed:3,proc:0,tm:0,sea:1,follow:false};
-for(let i=0;i<40;i++){S.hN.push(6.6+rnd(.6));S.hC.push(30+rnd(2))}
+/* ===== KONFIGURASI: sumber tunggal angka (samakan dengan naskah IDEAS 2026) ===== */
+const CFG={dayRate:200000,nptBase:6.6,nptSmart:1.2,disposal:5000,opexTD:3000,capex:5000000,revMonth:60000,days:30,
+ co2Conv:30,co2Smart:18,spDef:450,spMin:400,spMax:550,retMin:10,retMax:12,effLo:95,effHi:97,tphLimit:1,tphInit:8,lapse:120,scen:[1,.5,.25]};
+const FIN=f=>{const nc=CFG.nptBase/24*CFG.dayRate,ns=CFG.nptSmart/24*CFG.dayRate,conv=nc+CFG.disposal,sav=(nc-ns)*f+(CFG.disposal-CFG.opexTD),month=sav*CFG.days+CFG.revMonth;return{nc,ns,conv,sav,smart:conv-sav,pct:sav/conv*100,month,pay:CFG.capex/month,y1:month*12-CFG.capex,revDay:CFG.revMonth/CFG.days,nptAv:(CFG.nptBase-CFG.nptSmart)*f}};
+const nf=(v,d=0)=>{const[i,q]=Math.abs(v).toFixed(d).split('.');return(v<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(q?','+q:'')};
+const S={run:false,smart:true,auto:true,sc:0,target:CFG.spDef,lastSp:CFG.spDef,temp:30,inV:45,inW:12,ret:10.7,oil:0,wat:0,solids:0,smT:0,npt:CFG.nptBase,co2:CFG.co2Conv,hN:[],hC:[],mk:0,tph:CFG.tphInit,sV:0,sNpt:0,sCo2:0,stab:false,ok:false,hot:false,f1:false,solPrev:0,feed:3,proc:0,tm:0,sea:1,follow:false};
+for(let i=0;i<40;i++){S.hN.push(CFG.nptBase+rnd(.3));S.hC.push(CFG.co2Conv+rnd(1))}
 const logs=[];
 function log(m,c){logs.unshift('<div><span style="color:'+(c||'#38bdf8')+'">'+new Date().toLocaleTimeString('id-ID')+'</span> '+m+'</div>');logs.length=Math.min(logs.length,6);$('log').innerHTML=logs.join('')}
-log('System ready. Press Start Process.');
+log('Sistem siap. Tekan Mulai Proses.');
 
 /* ================= RigScene (3D) ================= */
 const host=$('scene'),scene=new THREE.Scene();
@@ -274,7 +296,7 @@ add(new THREE.SphereGeometry(.6,10,8),M(0xe2e8f0),0,0,0,heli).scale.set(1.4,.9,.
 const rotor=add(B(3.2,.04,.2),dark,0,.7,0,heli);add(B(.2,.04,3.2),dark,0,0,0,rotor);glow(0xff2a2a,.6,-2.5,.1,0,heli);
 // BUOY penanda
 const buoys=[[-20,6],[-18,-12],[4,12],[16,-10],[28,8]].map(([x,z])=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);add(C(.35,.5,.9,8),M(0xdc2626),0,.3,0,g);add(C(.05,.05,1.2,4),steel,0,1.2,0,g);return{g,l:glow(0xfbbf24,.9,0,1.9,0,g),x,z}});
-const TG=[['OFFSHORE RIG',()=>V(-11,12.5,-3)],['TD UNIT',()=>V(-1,4.8,0)],['SLOP TANK',()=>V(11,3.8,0)],['REFINERY',()=>V(36,11,-8)],['OSV',()=>V(ship.position.x,3.9,ship.position.z)]].map(([n,f])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;$('tags').appendChild(e);return{e,f}});
+const TG=[['RIG OFFSHORE',()=>V(-11,12.5,-3)],['UNIT TD',()=>V(-1,4.8,0)],['TANGKI SLOP',()=>V(11,3.8,0)],['KILANG',()=>V(36,11,-8)],['OSV',()=>V(ship.position.x,3.9,ship.position.z)]].map(([n,f])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;$('tags').appendChild(e);return{e,f}});
 const tp=new THREE.Vector3();
 
 const VW=[[V(22,13,26),V(5,2,-1)],[V(-3,8,11),V(-11,4,-3)],[V(3,5.5,8),V(-1,1.8,0)],[V(19,6,9),V(11,1.2,0)],[V(23,9,7),V(36,3,-8)]];let tw=null;
@@ -286,7 +308,7 @@ addEventListener('resize',()=>{size();drawChart()});size();
 
 const cBlue=new THREE.Color(0x1e90ff),cRed=new THREE.Color(0xff3010),tmp=new THREE.Color();
 const skA=[new THREE.Color(0x02050d),new THREE.Color(0x1a0507)],skB=[new THREE.Color(0x12305a),new THREE.Color(0x6a1d14)],amC=[new THREE.Color(0x6688aa),new THREE.Color(0xaa5544)];
-const PH=['OSV berthing & loading oil','OSV sailing to Refinery','OSV offloading at Refinery','OSV returning to Rig'];let lastPh=0;
+const PH=['Backload OSV (rutin): memuat Recovered Oil dari tangki dek rig','OSV membawa Recovered Oil menuju shore base','Bongkar di shore base → Kilang (co-processing)','OSV kembali ke rig'];let lastPh=0;
 function shipStep(dt,t){const u=ship.ud;
  if(S.run){u.t+=dt*(S.sea>2?.5:1);if(u.t>[6,10,4,10][u.ph]){u.t=0;u.ph=(u.ph+1)%4}}
  if(u.ph!==lastPh){lastPh=u.ph;log(PH[u.ph],'#fbbf24')}
@@ -326,61 +348,67 @@ function loop(ms){requestAnimationFrame(loop);const t=ms*.001,dt=Math.min(t-last
 requestAnimationFrame(loop);
 
 /* ================= Kontrol & mode ================= */
-function applyMode(){const s=S.smart;$('bMode').textContent=s?'Smart TD Mode':'Conventional Mode';$('bMode').className='btn '+(s?'on':'bad');document.documentElement.classList.toggle('conv',!s);$('hC').style.color=s?'#94a3b8':'#ff6b61';$('hS').style.color=s?'#4ade80':'#94a3b8'}
-$('bMode').onclick=()=>{S.smart=!S.smart;S.ok=false;applyMode();log(S.smart?'Smart TD mode: closed-loop AI engaged.':'Conventional mode: waste accumulates, NPT & emissions rise.',S.smart?'#4ade80':'#ff6b61')};
-$('bStart').onclick=()=>{S.run=!S.run;S.runT=0;S.stab=false;S.ok=false;$('bStart').textContent=S.run?'■ Stop Process':'▶ Start Process';$('bStart').className='btn'+(S.run?' on':'');
- const a=$('osvAnim');S.run?a.beginElement():a.endElement();$('osvTxt').textContent=S.run?'OSV transporting oil to Refinery':'OSV awaiting cargo';
- log(S.run?'Thermal desorption process started.':'Process stopped.',S.run?'#4ade80':'#94a3b8')};
-$('slider').oninput=e=>{S.target=+e.target.value;S.stab=false;$('tgtVal').textContent=S.target+' °C'};
-$('slider').onchange=()=>log('AI temp setpoint changed to '+S.target+' °C.');
-
-$('feed').oninput=e=>{S.feed=+e.target.value;$('fdVal').textContent=S.feed.toFixed(1)+' t/h'};
-$('feed').onchange=()=>log('Throughput set to '+S.feed.toFixed(1)+' t/h.');
-$('bReset').onclick=()=>{Object.assign(S,{run:false,temp:30,visc:45,water:12,oil:0,wat:0,solids:0,runT:0,npt:6.6,co2:30,tph:8,sav:0,cost:0,stab:false,ok:false,hot:false,proc:0,tm:0});
- ship.ud.ph=0;ship.ud.t=0;lastPh=0;$('osvAnim').endElement();$('osvTxt').textContent='OSV awaiting cargo';
- $('bStart').textContent='▶ Start Process';$('bStart').className='btn';logs.length=0;log('Session reset.')};
-$('bExp').onclick=()=>{const t=['SIMULATION REPORT - Digital Twin Smart Mobile TD',new Date().toLocaleString('id-ID'),'Mode: '+(S.smart?'Smart TD':'Conventional'),'AI-optimized temp: '+S.target+' C','Throughput: '+S.feed+' t/h','Recovered oil: '+S.oil.toFixed(1)+' bbl','Clean solids: '+S.solids.toFixed(1)+' t','TPH cuttings: '+S.tph.toFixed(2)+' %','NPT: '+S.npt.toFixed(1)+' h/day','CO2 emissions: '+S.co2.toFixed(0)+' t/day','CO2 avoided: '+S.sav.toFixed(1)+' t','Cumulative value: $'+Math.round(S.cost),'','Event log:',...logs.map(l=>l.replace(/<[^>]+>/g,''))].join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='laporan-digital-twin.txt';a.click();log('Report exported.')};
-
-$('sea').oninput=e=>{S.sea=+e.target.value;$('seaVal').textContent=S.sea<.7?'Calm':S.sea<1.4?'Moderate':S.sea<2?'Rough':'Storm'};
-$('sea').onchange=()=>log('Sea state: '+$('seaVal').textContent+(S.sea>2?' — OSV slowed.':'.'),S.sea>2?'#ff6b61':'#38bdf8');
+const chipEls=[...document.querySelectorAll('#chips .chip')];
+function applyMode(){const m=S.smart;$('bMode').textContent=m?'Mode Smart TD':'Mode Konvensional';$('bMode').className='btn '+(m?'on':'bad');document.documentElement.classList.toggle('conv',!m);$('hC').style.color=m?'#94a3b8':'#ff6b61';$('hS').style.color=m?'#4ade80':'#94a3b8'}
+$('bMode').onclick=()=>{S.smart=!S.smart;S.ok=false;S.smT=0;applyMode();log(S.smart?'Mode Smart TD: closed-loop AI aktif, limbah diolah on-site (Recovered Oil, Clean Solids).':'Mode Konvensional: tanpa pengolahan on-site, limbah diangkut OSV ke darat → PPLI; NPT '+nf(CFG.nptBase,1)+' jam/hari.',S.smart?'#4ade80':'#ff6b61')};
+$('bStart').onclick=()=>{S.run=!S.run;S.smT=0;S.stab=false;S.ok=false;$('bStart').textContent=S.run?'■ Hentikan Proses':'▶ Mulai Proses';$('bStart').className='btn'+(S.run?' on':'');
+ log(S.run?(S.smart?'Thermal desorption dimulai. Zero Discharge: tidak ada pembuangan ke laut; Air → water treatment (didaur ulang).':'Mode Konvensional berjalan: limbah dikumpulkan untuk diangkut OSV ke darat.'):'Proses dihentikan.',S.run?'#4ade80':'#94a3b8')};
+$('slider').oninput=e=>{S.target=+e.target.value;S.auto=false;S.stab=false;$('tgtVal').textContent=S.target+' °C';$('bAuto').textContent='AI Otomatis: OFF';$('bAuto').className='btn s'};
+$('slider').onchange=()=>log('Setpoint manual '+S.target+' °C (rentang adaptif '+CFG.spMin+'–'+CFG.spMax+' °C); AI Otomatis nonaktif.','#fbbf24');
+$('bAuto').onclick=()=>{S.auto=!S.auto;$('bAuto').textContent='AI Otomatis: '+(S.auto?'ON':'OFF');$('bAuto').className='btn s'+(S.auto?' on':'');if(S.auto)log('AI Otomatis aktif: setpoint & retensi mengikuti kadar air/viskositas umpan.','#4ade80')};
+$('feed').oninput=e=>{S.feed=+e.target.value;$('fdVal').textContent=nf(S.feed,1)+' ton/jam'};
+$('feed').onchange=()=>log('Kapasitas throughput diatur ke '+nf(S.feed,1)+' ton/jam.');
+$('sea').oninput=e=>{S.sea=+e.target.value;$('seaVal').textContent=S.sea<.7?'Tenang':S.sea<1.4?'Sedang':S.sea<2?'Bergelombang':'Badai'};
+$('sea').onchange=()=>log('Kondisi laut: '+$('seaVal').textContent+(S.sea>2?' — OSV melambat, jadwal backload bergeser.':'.'),S.sea>2?'#ff6b61':'#38bdf8');
+document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{S.sc=+b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.classList.toggle('on',x===b));const F=FIN(CFG.scen[S.sc]);log('Skenario reduksi NPT '+Math.round(CFG.scen[S.sc]*100)+'%: penghematan $'+nf(F.sav)+'/hari, payback '+nf(F.pay,1)+' bulan.')});
 $('bFol').onclick=e=>{S.follow=!S.follow;e.target.classList.toggle('on',S.follow);tw=null};
-$('bSnap').onclick=()=>{ren.render(scene,cam);const a=document.createElement('a');a.href=ren.domElement.toDataURL('image/png');a.download='digital-twin.png';a.click();log('3D snapshot saved.')};
+$('bSnap').onclick=()=>{ren.render(scene,cam);const a=document.createElement('a');a.href=ren.domElement.toDataURL('image/png');a.download='digital-twin.png';a.click();log('Foto 3D disimpan.')};
+$('bReset').onclick=()=>{Object.assign(S,{run:false,temp:30,inV:45,inW:12,oil:0,wat:0,solids:0,smT:0,npt:CFG.nptBase,co2:CFG.co2Conv,tph:CFG.tphInit,sV:0,sNpt:0,sCo2:0,proc:0,tm:0,stab:false,ok:false,hot:false,auto:true,target:CFG.spDef,lastSp:CFG.spDef,f1:false,solPrev:0});
+ ship.ud.ph=0;ship.ud.t=0;lastPh=0;$('slider').value=CFG.spDef;$('tgtVal').textContent=CFG.spDef+' °C';$('bAuto').textContent='AI Otomatis: ON';$('bAuto').className='btn s on';
+ $('bStart').textContent='▶ Mulai Proses';$('bStart').className='btn';logs.length=0;log('Sesi direset.')};
+$('bExp').onclick=()=>{const F=FIN(CFG.scen[S.sc]),act=S.run&&S.smart,v=(x,d,u)=>x>0?nf(x,d)+u:'—';
+ const rows=['LAPORAN SIMULASI — Digital Twin Smart Mobile Thermal Desorption (IDEAS 2026)','Status: TRL 3 (konsep + simulasi) · Target pilot: TRL 6–7','Prototipe simulasi — data ilustratif berbasis asumsi naskah (Bab 4.1–4.3); bukan hasil eksperimen.',new Date().toLocaleString('id-ID'),'','[ASUMSI — perlu divalidasi dengan data pilot]',...[...$('asumsi').children].map(li=>'- '+li.textContent),'- Estimasi skenario emisi (net, termasuk energi pemanas unit TD) — perlu validasi pilot','- Batas mutu Clean Solids industri semen: TPH < 1% (asumsi); Zero Discharge: tidak ada pembuangan ke laut','- Kadar minyak awal cuttings 8,00% (data ilustratif)','','[HASIL SKENARIO REDUKSI NPT]',...CFG.scen.map(f=>{const G=FIN(f);return '- '+Math.round(f*100)+'%: penghematan $'+nf(G.sav)+'/hari ('+nf(G.pct)+'%), biaya harian Smart TD $'+nf(G.smart)+' vs Konvensional $'+nf(G.conv)+', arus kas bersih $'+nf(G.month)+'/bulan, payback '+nf(G.pay,1)+' bulan, akumulasi 12 bulan ≈ '+(G.y1<0?'-':'+')+'$'+nf(Math.abs(G.y1)/1e6,1)+' juta'}),'','[HASIL SIMULASI — time-lapse ×120]','Mode: '+(S.smart?'Smart TD':'Konvensional')+' · skenario aktif: '+Math.round(CFG.scen[S.sc]*100)+'%','Setpoint AI: '+S.target+' °C · retensi '+nf(S.ret,1)+' menit · throughput '+nf(S.feed,1)+' ton/jam','Recovered Oil: '+nf(S.oil,1)+' bbl · Clean Solids: '+nf(S.solids,1)+' ton','TPH cuttings: '+nf(S.tph,2)+'%','NPT saat ini: '+nf(S.npt,1)+' jam/hari · Emisi saat ini: '+nf(S.co2)+' tCO₂/hari','NPT avoided kumulatif: '+v(S.sNpt,2,' jam'),'CO₂ avoided kumulatif: '+v(S.sCo2,2,' tCO₂'),'Cumulative Value: '+(S.sV>0?'$'+nf(S.sV):'—'),'','[EVENT LOG]',...logs.map(l=>l.replace(/<[^>]+>/g,''))];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain'}));a.download='laporan-digital-twin.txt';a.click();log('Laporan diekspor.')};
 let dT=[];
-$('bDemo').onclick=()=>{if(dT.length){dT.forEach(clearTimeout);dT=[];$('bDemo').classList.remove('on');log('Demo stopped.');return}
+$('bDemo').onclick=()=>{if(dT.length){dT.forEach(clearTimeout);dT=[];$('bDemo').classList.remove('on');log('Demo dihentikan.');return}
  $('bDemo').classList.add('on');$('bReset').click();S.smart=false;applyMode();
- [[300,()=>{tw=VW[1];$('bStart').click()}],[9000,()=>{tw=VW[2]}],[15000,()=>{S.smart=true;applyMode();log('Switched to Smart TD.','#4ade80');tw=VW[0]}],[27000,()=>{$('slider').value=420;$('slider').oninput({target:$('slider')});$('slider').onchange()}],[36000,()=>{tw=VW[3]}],[48000,()=>{tw=VW[4]}],[60000,()=>{tw=VW[0];dT=[];$('bDemo').classList.remove('on');log('Demo finished.')}]].forEach(([d,f])=>dT.push(setTimeout(f,d)));
- log('Auto demo started (Conventional → Smart TD).')};
+ [[300,()=>{tw=VW[1];$('bStart').click()}],[9000,()=>{tw=VW[2]}],[15000,()=>{S.smart=true;S.smT=0;applyMode();log('Beralih ke mode Smart TD.','#4ade80');tw=VW[0]}],[27000,()=>{$('slider').value=520;$('slider').oninput({target:$('slider')});$('slider').onchange()}],[36000,()=>{tw=VW[3]}],[42000,()=>{$('bAuto').click()}],[48000,()=>{tw=VW[4]}],[60000,()=>{tw=VW[0];dT=[];$('bDemo').classList.remove('on');log('Demo selesai.')}]].forEach(([d,f])=>dT.push(setTimeout(f,d)));
+ log('Demo otomatis dimulai (Konvensional → Smart TD).')};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(k==='s')$('bStart').click();if(k==='m')$('bMode').click();if(k==='d')$('bDemo').click()});
 
-/* ================= ControlPanel: data live ================= */
+/* ================= Kalkulasi live (1 tick = 0,5 dtk nyata = 60 dtk simulasi, time-lapse ×120) ================= */
 setInterval(()=>{
- const goal=S.run?S.target:30;S.temp+=(goal-S.temp)*.12+rnd(1.6);const hot=clamp((S.temp-200)/300,0,1);
- S.visc=S.run?clamp(34-hot*24+rnd(1.2),6,45):clamp(S.visc+(45-S.visc)*.1,6,45);
- S.water=S.run?clamp(9-hot*8.2+rnd(.3),.4,12):clamp(S.water+(12-S.water)*.1,.4,12);
- if(S.run){S.runT++;S.tm+=.5;S.proc+=S.feed*.0167;if(S.temp>250){const r=(S.smart?1.15:.55)*(S.temp-200)/200*S.feed/3;S.oil+=r*.5;S.wat+=r*.17;S.solids+=r*.08}}
- const k2=Math.min(1,S.runT/60),tn=S.run?(S.smart?3.2-1.4*k2:6.6):6.6,tc=S.run?(S.smart?30-12*k2:30):30;
- S.npt=S.npt*.8+tn*.2+rnd(.15);S.co2=S.co2*.8+tc*.2+rnd(.6);
- S.ej=1+rnd(.02);S.hN.push(S.npt);S.hN.shift();S.hC.push(S.co2);S.hC.shift();
- /* compliance & savings */
- const tt=S.run?clamp(8-hot*7.6+(S.smart?0:2.2)+(S.feed-3)*.5+rnd(.1),.2,8):8;S.tph+=(tt-S.tph)*.25;
- const okNow=S.run&&S.tph<1;
- if(okNow&&!S.ok){S.ok=true;log('TPH < 1%: cuttings meet discharge limit.','#4ade80')}
- if(!okNow&&S.ok){S.ok=false;log('TPH above limit! Raise temperature / enable Smart TD.','#ff6b61')}
- if(S.run){S.sav+=Math.max(0,30-S.co2)*.012;S.cost=S.oil*72+S.sav*25+Math.max(0,6.6-S.npt)*S.runT*9}
- $('tphBar').style.width=clamp(S.tph/8*100,2,100)+'%';$('tphBar').style.background=S.tph<1?'#4ade80':S.tph<3?'#fbbf24':'#ff6b61';
- $('cBadge').textContent=!S.run?'STANDBY':okNow?'COMPLIANT':'ABOVE LIMIT';$('cBadge').className='badge '+(okNow?'ok':'no');
- const mm=Math.floor(S.tm/60),ss=Math.floor(S.tm%60);$('sTm').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');TG[2].e.textContent='SLOP TANK · '+Math.round(clamp(S.oil/150,0,1)*100)+'%';
- 
- 
- 
- $('eff').textContent=S.run?((S.smart?96.2:71.4)+rnd(.8)).toFixed(1)+'%':'—';
- TG[1].e.textContent='TD UNIT · '+S.temp.toFixed(0)+' °C';
+ const F=FIN(CFG.scen[S.sc]),act=S.run&&S.smart;
+ if(S.run){S.inW=clamp(S.inW+(12-S.inW)*.04+rnd(1.2),8,20);S.inV=clamp(S.inV+(45-S.inV)*.04+rnd(5),30,75)}else{S.inW+=(12-S.inW)*.2;S.inV+=(45-S.inV)*.2}
+ const load=clamp(.5*(S.inW-8)/12+.5*(S.inV-30)/45,0,1),spAI=Math.round((CFG.spMin+load*(CFG.spMax-CFG.spMin))/5)*5;S.ret=CFG.retMin+load*(CFG.retMax-CFG.retMin);
+ if(S.auto&&S.smart){S.target=spAI;$('slider').value=spAI;$('tgtVal').textContent=spAI+' °C'}
+ if(act&&S.auto&&Math.abs(spAI-S.lastSp)>=25){S.lastSp=spAI;log('AI menyesuaikan setpoint ke '+spAI+' °C, retensi '+nf(S.ret,1)+' menit (kadar air umpan '+nf(S.inW,1)+'%, viskositas '+nf(S.inV)+' cP).')}
+ S.temp+=((act?S.target:30)-S.temp)*.12+(act?rnd(.6):0);
+ if(act&&S.temp>250){const r=1.15*(S.temp-200)/200*S.feed/3;S.oil+=r*.5;S.wat+=r*.17;S.solids+=r*.08}
+ if(act){S.smT=Math.min(60,S.smT+1);const u=CFG.lapse*.5/86400;S.sNpt+=F.nptAv*u;S.sCo2+=(CFG.co2Conv-CFG.co2Smart)*u;S.sV+=(F.sav+F.revDay)*u;S.proc+=S.feed*24*u}else S.smT=0;
+ if(S.run)S.tm+=.5;
+ const k2=S.smT/60;S.npt=S.npt*.8+(act?CFG.nptBase-F.nptAv*k2:CFG.nptBase)*.2;S.co2=S.co2*.8+(act?CFG.co2Conv-(CFG.co2Conv-CFG.co2Smart)*k2:CFG.co2Conv)*.2;
+ S.hN.push(S.npt+rnd(.1));S.hN.shift();S.hC.push(S.co2+rnd(.4));S.hC.shift();
+ const tt=act?clamp(.7+Math.max(0,spAI-S.temp)/60+(S.temp>spAI?-(S.temp-spAI)*.004:0)+(S.feed-3)*.15,.3,CFG.tphInit):CFG.tphInit;S.tph+=(tt-S.tph)*.25;
+ const okNow=act&&S.tph<CFG.tphLimit;
+ if(okNow&&!S.ok){S.ok=true;log('TPH < 1%: Clean Solids memenuhi batas mutu industri semen (asumsi).','#4ade80')}
+ if(!okNow&&S.ok){S.ok=false;if(act)log('TPH di atas batas: setpoint/retensi perlu disesuaikan AI.','#ff6b61')}
+ if(act&&S.oil>5&&!S.f1){S.f1=true;log('Recovered Oil ditampung di slop tank / tangki portable di dek rig.','#fbbf24')}
+ const s5=Math.floor(S.solids/5);if(act&&s5>S.solPrev){S.solPrev=s5;log('Clean Solids '+s5*5+' ton siap dikirim ke pabrik semen.','#9ca3af')}
+ $('tphBar').style.width=clamp(S.tph/CFG.tphInit*100,2,100)+'%';$('tphBar').style.background=S.tph<1?'#4ade80':S.tph<3?'#fbbf24':'#ff6b61';
+ $('cBadge').textContent=!S.run?'STANDBY':!S.smart?'TIDAK DIOLAH ON-SITE':okNow?'MEMENUHI (TPH < 1%)':'DI ATAS BATAS';$('cBadge').className='badge '+(okNow?'ok':'no');
+ const mm=Math.floor(S.tm/60),ss=Math.floor(S.tm%60);$('sTm').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ TG[1].e.textContent='UNIT TD · '+S.temp.toFixed(0)+' °C';TG[2].e.textContent='TANGKI SLOP · '+Math.round(clamp(S.oil/150,0,1)*100)+'%';
+ $('eff').textContent=act?CFG.effLo+'–'+CFG.effHi+'%':S.run?'tidak ada pengolahan on-site':'—';
+ $('aiPlan').textContent=act?'Beban umpan '+Math.round(load*100)+'% → setpoint AI '+spAI+' °C · retensi '+nf(S.ret,1)+' menit · target TPH < 1%':'Setpoint adaptif '+CFG.spMin+'–'+CFG.spMax+' °C · default '+CFG.spDef+' °C · retensi '+CFG.retMin+'–'+CFG.retMax+' menit · target TPH < 1%';
+ const st=!act?-1:S.oil>3?[2,2,3,4][ship.ud.ph]:0;chipEls.forEach((c,i)=>c.classList.toggle('on',i*2<=st*2&&st>=0&&i<=st));
+ $('osvTxt').textContent=!S.run?'OSV menunggu backload':!S.smart?'Mode Konvensional: limbah diangkut OSV ke darat → PPLI':PH[ship.ud.ph];
  const d=S.target-S.temp;
- if(S.run&&Math.abs(d)<6&&!S.stab){S.stab=true;log('AI: temperature stable at '+S.target+' °C.','#4ade80')}
- if(S.run&&S.temp>460&&!S.hot){S.hot=true;log('ALARM: temperature above 460 °C, overheating risk!','#ff6b61')}if(S.temp<440)S.hot=false;
- $('status').innerHTML=S.run?'<i class="dot" style="background:#4ade80"></i>Running':'<i class="dot" style="background:#64748b"></i>Standby';
- $('aiMsg').textContent=!S.run?'AI ready to regulate burner output automatically.':Math.abs(d)<6?'AI: temperature stable at setpoint, optimal efficiency.':d>0?'AI: increasing burner output ('+d.toFixed(0)+' °C to go).':'AI: reducing burner output to reach setpoint.';
+ if(act&&Math.abs(d)<6&&!S.stab){S.stab=true;log('AI: suhu stabil di setpoint '+S.target+' °C, retensi '+nf(S.ret,1)+' menit.','#4ade80')}
+ if(Math.abs(d)>=12)S.stab=false;
+ if(act&&S.temp>CFG.spMax+5&&!S.hot){S.hot=true;log('PERINGATAN: suhu melebihi rentang adaptif '+CFG.spMax+' °C.','#ff6b61')}if(S.temp<CFG.spMax)S.hot=false;
+ $('status').innerHTML=S.run?'<i class="dot" style="background:#4ade80"></i>Berjalan':'<i class="dot" style="background:#64748b"></i>Standby';
+ $('aiMsg').textContent=!S.run?'AI siap mengatur burner secara otomatis (closed-loop).':!S.smart?'Mode Konvensional: unit TD tidak dioperasikan.':Math.abs(d)<6?'AI: suhu stabil di setpoint, retensi '+nf(S.ret,1)+' menit.':d>0?'AI: menaikkan output burner ('+d.toFixed(0)+' °C lagi).':'AI: menurunkan output burner ke setpoint.';
  drawChart()},500);
 
 /* ================= AnalyticsChart ================= */
@@ -390,13 +418,25 @@ function drawChart(){const c=$('chart'),r=devicePixelRatio||1,w=c.clientWidth,h=
  [[S.hN,8,S.smart?'#38bdf8':'#ff7a66'],[S.hC,36,S.smart?'#4ade80':'#ffb066']].forEach(([a,mx,col])=>{x.beginPath();
   a.forEach((v,i)=>{const px=i/(a.length-1)*w,py=h-clamp(v/mx,0,1)*(h-8)-4;i?x.lineTo(px,py):x.moveTo(px,py)});
   x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=8;x.stroke();x.shadowBlur=0})}
-const D={},fmt=(v,d,pre,suf)=>(v<0?'-':'')+pre+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+suf;
-const EC=()=>{const k=S.feed/3*(S.ej||1);return S.smart?{sav:45000*k,rev:12000*k}:{sav:-25000*k,rev:4000*k}};
-const UI=[['tTemp',()=>S.temp,0],['tVisc',()=>S.visc,1],['tWater',()=>S.water,1],['oil',()=>S.oil,1],['solids',()=>S.solids,1],['vNpt',()=>S.npt,1,'',' h'],['vCo2',()=>S.co2,0,'',' t'],['vNptRed',()=>clamp((6.6-S.npt)/6.6*100,0,100),0,'','%'],['vCo2Red',()=>clamp((30-S.co2)/30*100,0,100),0,'','%'],['vNptAv',()=>Math.max(0,6.6-S.npt),1,'NPT avoided: ',' h/day'],['eSav',()=>EC().sav,0,'$',' / day'],['eRev',()=>EC().rev,0,'$',' / day'],['ePay',()=>1.8,1,'',' Years'],['sCo2',()=>S.sav,1],['sCost',()=>S.cost,0,'$'],['sProc',()=>S.proc,1],['tph',()=>S.tph,2,'','%']];
-function ui(){UI.forEach(([id,fn,d,pre='',suf=''])=>{const t=fn(),c=D[id]||0;D[id]=Math.abs(t-c)<.5*Math.pow(10,-d)?t:c+(t-c)*.12;$(id).textContent=fmt(D[id],d,pre,suf)});
- $('ePay').textContent=S.smart?fmt(D.ePay,1,'',' Years'):'N/A (> 10 Years)';$('eSav').style.color=S.smart?'var(--green)':'#ff6b61';$('eTag').textContent=S.smart?'Projected savings / day':'Projected loss / day'}
+
+/* ================= Tampilan angka (counter animation) ================= */
+const D={},EZ=(id,t,th=.5)=>{const c=D[id]||0;return D[id]=Math.abs(t-c)<th?t:c+(t-c)*.12};
+const UI=[['tTemp',()=>S.temp,0],['tVisc',()=>S.inV,0],['tWater',()=>S.inW,1],['oil',()=>S.oil,1],['solids',()=>S.solids,1],['vNpt',()=>S.npt,1],['vCo2',()=>S.co2,0],['vCo2Red',()=>clamp((CFG.co2Conv-S.co2)/CFG.co2Conv*100,0,100),0,'','%'],
+ ['vNptAv',()=>S.sNpt,2,'','',1],['sCo2',()=>S.sCo2,2,'','',1],['sCost',()=>S.sV,0,'$','',1],['sProc',()=>S.proc,1,'','',1],['tph',()=>S.tph,2,'','%']];
+function ui(){const act=S.run&&S.smart,F=FIN(CFG.scen[S.sc]),sm=S.smart;
+ UI.forEach(([id,fn,d,pre='',suf='',gate])=>{const el=$(id);if(gate&&!act){el.textContent='—';D[id]=0;return}const t=fn(),c=D[id]||0;D[id]=Math.abs(t-c)<.5*Math.pow(10,-d)?t:c+(t-c)*.12;el.textContent=pre+nf(D[id],d)+suf});
+ $('vNptRate').textContent=sm?'jam · laju '+nf(F.nptAv,1)+' jam/hari':'jam · tidak ada pada mode konvensional';
+ $('eLab1').textContent=sm?'Penghematan harian':'Biaya operasional harian';
+ $('eSav').textContent='$'+nf(EZ('eSav',sm?F.sav:F.conv));$('eSav').style.color=sm?'var(--green)':'#ff6b61';
+ $('eSub1').textContent=sm?nf(F.pct)+'% vs konvensional':'NPT $'+nf(F.nc)+' + disposal & logistik $'+nf(CFG.disposal);
+ $('ePay').textContent=sm?nf(EZ('ePay',F.pay,.05),1)+' bulan':'—';$('ePaySub').textContent=sm?'≈ '+Math.ceil(F.pay)+' bulan · CAPEX $'+nf(CFG.capex):'tanpa CAPEX';
+ $('eRev').textContent=sm?'$'+nf(EZ('eRev',F.revDay))+'/hari':'—';$('eRevSub').textContent=sm?'$'+nf(CFG.revMonth)+'/bulan':'tidak ada';
+ $('eCost').textContent=sm?'$'+nf(EZ('eCost',F.smart))+' vs $'+nf(F.conv):'$'+nf(F.conv)+'/hari';
+ $('eMonth').textContent=sm?'$'+nf(EZ('eMonth',F.month)):'—';
+ const y=EZ('eY1',F.y1/1e6,.05);$('eY1').textContent=sm?'≈ '+(y<0?'-':'+')+'$'+nf(Math.abs(y),1)+' juta':'—'}
 (function L(){ui();requestAnimationFrame(L)})();
+const F0=FIN(1);$('asumsi').innerHTML=['Day rate: $'+nf(CFG.dayRate)+'/hari (kisaran $150.000–250.000)','NPT baseline (konvensional): '+nf(CFG.nptBase,1)+' jam/hari → $'+nf(F0.nc)+'/hari','NPT residual Smart TD: '+nf(CFG.nptSmart,1)+' jam/hari → $'+nf(F0.ns)+'/hari (NPT avoided '+nf(F0.nptAv,1)+' jam/hari)','Disposal & logistik (OSV + PPLI): $'+nf(CFG.disposal)+'/hari','OPEX unit TD + AI: $'+nf(CFG.opexTD)+'/hari','CAPEX: $'+nf(CFG.capex),'Pendapatan Recovered Oil & Clean Solids: $'+nf(CFG.revMonth)+'/bulan (≈ $'+nf(F0.revDay)+'/hari)','Emisi: '+CFG.co2Conv+' → '+CFG.co2Smart+' tCO₂/hari (estimasi skenario, net)','Setpoint AI default '+CFG.spDef+' °C (adaptif '+CFG.spMin+'–'+CFG.spMax+' °C), retensi '+CFG.retMin+'–'+CFG.retMax+' menit','Efisiensi pemisahan minyak: '+CFG.effLo+'–'+CFG.effHi+'% (berbasis literatur)','Seluruh asumsi di atas perlu divalidasi dengan data pilot.'].map(x=>'<li>'+x+'</li>').join('');
 applyMode();drawChart();
 </script>
 </body>
-        </html>
+</html>
