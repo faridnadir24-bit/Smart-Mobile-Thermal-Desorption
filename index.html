@@ -42,6 +42,52 @@ input[type=range]{width:100%;accent-color:#38bdf8}
 :root.conv{--bg:#1a0d10;--blue:#ff7a66;--green:#ffb066;--bd:255,90,70;--gd:255,150,90}html,body{transition:background .6s}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px}.chip{font-size:11px;font-weight:600;padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,.3);color:#64748b;transition:.3s}.chip.on{color:var(--green);border-color:rgba(var(--gd),.7);background:rgba(var(--gd),.14);box-shadow:0 0 10px rgba(var(--gd),.25)}.arw{color:#475569;font-size:11px}
 details summary{cursor:pointer;font-weight:600;color:var(--blue)}details ul{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:#cbd5e1}
+
+/* ===== v2: polesan visual ===== */
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(var(--bd),.12),transparent 60%),radial-gradient(800px 500px at 0% 105%,rgba(var(--gd),.08),transparent 60%),var(--bg)}
+#left::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 140px rgba(2,6,16,.7)}
+#tags{z-index:2}.bar{z-index:3}
+@media(min-width:1024px){#left{border-right:1px solid rgba(var(--bd),.22);box-shadow:8px 0 40px rgba(0,0,0,.35);z-index:2}}
+#right{padding:14px;gap:14px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(var(--bd),.4) transparent}
+#right::-webkit-scrollbar{width:8px}#right::-webkit-scrollbar-thumb{background:rgba(var(--bd),.35);border-radius:8px}
+.g{position:relative;overflow:hidden;border-radius:16px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.g::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--bd),.85),transparent)}
+.gg::before{background:linear-gradient(90deg,transparent,rgba(var(--gd),.85),transparent)}
+#right>.g:hover{transform:translateY(-2px);border-color:rgba(var(--bd),.55)}#right>.gg:hover{border-color:rgba(var(--gd),.55)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes glowp{0%,100%{box-shadow:0 0 0 rgba(var(--gd),0)}50%{box-shadow:0 0 18px rgba(var(--gd),.55)}}
+#right>.g{animation:up .6s backwards}
+#right>.g:nth-child(1){animation-delay:0.05s}#right>.g:nth-child(2){animation-delay:0.10s}#right>.g:nth-child(3){animation-delay:0.15s}#right>.g:nth-child(4){animation-delay:0.20s}#right>.g:nth-child(5){animation-delay:0.25s}#right>.g:nth-child(6){animation-delay:0.30s}#right>.g:nth-child(7){animation-delay:0.35s}#right>.g:nth-child(8){animation-delay:0.40s}#right>.g:nth-child(9){animation-delay:0.45s}#right>.g:nth-child(10){animation-delay:0.50s}#right>.g:nth-child(11){animation-delay:0.55s}#right>.g:nth-child(12){animation-delay:0.60s}#right>.g:nth-child(13){animation-delay:0.65s}#right>.g:nth-child(14){animation-delay:0.70s}#right>.g:nth-child(15){animation-delay:0.75s}#right>.g:nth-child(16){animation-delay:0.80s}
+.lbl{font-size:10.5px;font-weight:600;letter-spacing:.14em}
+.val{letter-spacing:-.01em;text-shadow:0 0 12px color-mix(in srgb,currentColor 35%,transparent)}
+.u{line-height:1.45}
+.ttl{display:flex;align-items:center;font-size:14px;letter-spacing:.01em}
+.ttl::before{content:"";width:3px;height:14px;border-radius:2px;background:currentColor;margin-right:8px;box-shadow:0 0 10px currentColor}
+.c3>div,.c2>div{background:rgba(148,163,184,.05);border:1px solid rgba(148,163,184,.10);border-radius:12px;padding:10px 6px}
+.btn{border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);letter-spacing:.02em}
+.btn:active{transform:scale(.96)}.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#bStart:not(.on){background:linear-gradient(135deg,rgba(var(--bd),.30),rgba(var(--gd),.22));padding:9px 18px}
+#bStart.on,#bDemo.on{animation:glowp 2s infinite}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,rgba(var(--bd),.55),rgba(var(--gd),.55));outline:none;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#e8f6ff;border:2px solid var(--blue);box-shadow:0 0 12px rgba(var(--bd),.8);cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#e8f6ff;border:2px solid var(--blue);box-shadow:0 0 12px rgba(var(--bd),.8);cursor:pointer}
+input[type=range]::-moz-range-track{background:transparent}
+.badge{backdrop-filter:blur(6px)}.badge.ok{animation:glowp 2.4s infinite}
+.pb{height:10px}.pb>i{border-radius:99px;box-shadow:0 0 10px rgba(255,255,255,.2)}
+#status .dot{animation:blink 1.6s infinite}
+.chip{padding:6px 10px;border-radius:10px}.chip.on{animation:glowp 2.4s infinite}
+.cmp>span{padding:7px 9px;border-radius:9px;background:rgba(148,163,184,.06);line-height:1.4}
+.cmp>span:nth-child(3n+1){color:var(--mut);background:transparent;padding-left:0}
+.cmp>span:nth-child(3n+2){background:rgba(255,90,70,.08)}
+.cmp>span:nth-child(3n){color:var(--green);background:rgba(var(--gd),.09)}
+#log div{padding:4px 0;border-bottom:1px dashed rgba(148,163,184,.12)}#log div:first-child{animation:up .4s}
+details.g[open] summary{margin-bottom:4px}details summary{list-style-position:inside}
+.tag{backdrop-filter:blur(6px);box-shadow:0 0 12px rgba(var(--bd),.25);font-size:10.5px;letter-spacing:.08em}
+.tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:1px;height:6px;background:rgba(var(--bd),.7)}
+#fc{touch-action:pan-y;cursor:crosshair;transition:opacity .4s}.conv #fc{opacity:.45}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -110,6 +156,18 @@ details summary{cursor:pointer;font-weight:600;color:var(--blue)}details ul{marg
   </div>
 
   <div class="g">
+    <div class="row"><div class="ttl">Forecast Arus Kas 12 Bulan</div><span class="u" id="fcTag">Smart TD</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center"><span class="lbl">Skenario</span><button class="btn s on" data-fc="0"><i class="dot" style="background:#4ade80;margin-right:5px"></i>100%</button><button class="btn s" data-fc="1"><i class="dot" style="background:#38bdf8;margin-right:5px"></i>50%</button><button class="btn s" data-fc="2"><i class="dot" style="background:#fbbf24;margin-right:5px"></i>25%</button></div>
+    <canvas id="fc" style="width:100%;height:180px;display:block;margin-top:8px"></canvas>
+    <div class="c3" style="margin-top:8px">
+      <div><div class="lbl">Titik impas</div><div class="val" id="fcBE" style="font-size:16px;color:var(--blue)">—</div><div class="u">payback</div></div>
+      <div><div class="lbl">Arus kas bersih</div><div class="val" id="fcM" style="font-size:16px;color:#fbbf24">—</div><div class="u">per bulan</div></div>
+      <div><div class="lbl">Akumulasi 12 bulan</div><div class="val" id="fcY" style="font-size:16px;color:var(--green)">—</div><div class="u">setelah CAPEX</div></div>
+    </div>
+    <div class="u" style="margin-top:8px;font-size:11px">Proyeksi dari asumsi naskah (CAPEX, penghematan harian, pendapatan bulanan) · arahkan kursor ke grafik untuk nilai per bulan · perlu validasi pilot</div>
+  </div>
+
+  <div class="g">
     <div class="row"><div class="ttl">Monitor Kepatuhan</div><span class="badge no" id="cBadge">STANDBY</span></div>
     <div class="row" style="margin-top:10px"><span class="lbl">Kadar minyak residual cuttings (TPH)</span><b id="tph" style="font-variant-numeric:tabular-nums">8,00%</b></div>
     <div class="pb"><i id="tphBar" style="background:#ff6b61"></i></div>
@@ -146,7 +204,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--blue)}details ul{marg
 
   <div class="g">
     <div class="ttl" style="margin-bottom:8px">Before vs After</div>
-    <div style="display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:6px 8px;font-size:12px;font-variant-numeric:tabular-nums">
+    <div class="cmp" style="display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:6px 8px;font-size:12px;font-variant-numeric:tabular-nums">
       <b class="lbl">Metrik</b><b class="lbl" id="hC">Konvensional</b><b class="lbl" id="hS">Smart TD</b>
       <span>NPT (jam/hari)</span><span>6,6</span><span>1,2</span>
       <span>Biaya operasional harian</span><span>$60.000</span><span>$13.000</span>
@@ -164,7 +222,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--blue)}details ul{marg
     <div id="log"></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="bReset">↺ Reset Sesi</button><button class="btn" id="bExp">⭳ Ekspor Laporan</button></div>
   </div>
-  <div class="u" style="text-align:center;font-size:11px;padding-bottom:8px">Prototipe simulasi — data ilustratif berbasis asumsi naskah (Bab 4.1–4.3); bukan hasil eksperimen.<br>Pintasan: S = Mulai/Hentikan · M = Mode · D = Demo<br><b style="color:var(--blue)">Versi IDEAS 2026 · NPT 6,6 → 1,2 jam · setpoint 450 °C · payback dalam bulan</b></div>
+  <div class="u" style="text-align:center;font-size:11px;padding-bottom:8px">Prototipe simulasi — data ilustratif berbasis asumsi naskah (Bab 4.1–4.3); bukan hasil eksperimen.<br>Pintasan: S = Mulai/Hentikan · M = Mode · D = Demo<br><b style="color:var(--blue)">Versi IDEAS 2026 · NPT 6,6 → 1,2 jam · setpoint 450 °C · payback dalam bulan · v2 (visual + forecast)</b></div>
 </section>
 </div>
 
@@ -417,12 +475,35 @@ function drawChart(){const c=$('chart'),r=devicePixelRatio||1,w=c.clientWidth,h=
  for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,h*i/4);x.lineTo(w,h*i/4);x.stroke()}
  [[S.hN,8,S.smart?'#38bdf8':'#ff7a66'],[S.hC,36,S.smart?'#4ade80':'#ffb066']].forEach(([a,mx,col])=>{x.beginPath();
   a.forEach((v,i)=>{const px=i/(a.length-1)*w,py=h-clamp(v/mx,0,1)*(h-8)-4;i?x.lineTo(px,py):x.moveTo(px,py)});
-  x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=8;x.stroke();x.shadowBlur=0})}
+  x.strokeStyle=col;x.lineWidth=2;x.shadowColor=col;x.shadowBlur=8;x.stroke();x.shadowBlur=0;const lx=w,ly=h-clamp(a[a.length-1]/mx,0,1)*(h-8)-4;x.lineTo(w,h);x.lineTo(0,h);x.closePath();const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,col+'38');gr.addColorStop(1,col+'00');x.fillStyle=gr;x.fill();x.beginPath();x.arc(lx-3,ly,3.5,0,6.283);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.fill();x.shadowBlur=0})}
 
 /* ================= Tampilan angka (counter animation) ================= */
 const D={},EZ=(id,t,th=.5)=>{const c=D[id]||0;return D[id]=Math.abs(t-c)<th?t:c+(t-c)*.12};
 const UI=[['tTemp',()=>S.temp,0],['tVisc',()=>S.inV,0],['tWater',()=>S.inW,1],['oil',()=>S.oil,1],['solids',()=>S.solids,1],['vNpt',()=>S.npt,1],['vCo2',()=>S.co2,0],['vCo2Red',()=>clamp((CFG.co2Conv-S.co2)/CFG.co2Conv*100,0,100),0,'','%'],
  ['vNptAv',()=>S.sNpt,2,'','',1],['sCo2',()=>S.sCo2,2,'','',1],['sCost',()=>S.sV,0,'$','',1],['sProc',()=>S.proc,1,'','',1],['tph',()=>S.tph,2,'','%']];
+const FCC=['#4ade80','#38bdf8','#fbbf24'],fcT0=performance.now();let fcKey='';
+document.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>document.querySelector('[data-sc="'+b.dataset.fc+'"]').click());
+$('fc').onpointermove=e=>{const rc=$('fc').getBoundingClientRect();S.fcM=Math.round(clamp((e.clientX-rc.left-34)/(rc.width-44)*12,0,12))};$('fc').onpointerleave=()=>{S.fcM=null};
+function FC(F,sm){
+ $('fcBE').textContent=nf(EZ('fcBE',F.pay,.05),1)+' bulan';$('fcM').textContent='$'+nf(EZ('fcM',F.month));
+ const yy=EZ('fcY',F.y1/1e6,.05);$('fcY').textContent='≈ '+(yy<0?'-':'+')+'$'+nf(Math.abs(yy),1)+' juta';
+ document.querySelectorAll('[data-fc]').forEach(b=>b.classList.toggle('on',+b.dataset.fc===S.sc));
+ $('fcTag').textContent=sm?'Smart TD · CAPEX $'+nf(CFG.capex):'Proyeksi jika Smart TD diterapkan';
+ const c=$('fc'),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+ const pr=Math.min(1,(performance.now()-fcT0)/1400),ez=1-Math.pow(1-pr,3),key=w+'|'+h+'|'+S.sc+'|'+sm+'|'+ez.toFixed(3)+'|'+S.fcM;if(key===fcKey)return;fcKey=key;
+ const r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);
+ const Lf=34,Rf=10,Tf=10,Bf=22,pw=w-Lf-Rf,ph=h-Tf-Bf,ymin=-CFG.capex,ymax=FIN(1).month*12-CFG.capex+1e6;
+ const X=m=>Lf+m/12*pw,Y=v=>Tf+(1-(v-ymin)/(ymax-ymin))*ph;
+ x.font='10px Inter,sans-serif';x.textAlign='right';x.textBaseline='middle';
+ [[-5e6,'-5 jt'],[0,'0'],[5e6,'5 jt'],[10e6,'10 jt']].forEach(([v,t])=>{x.strokeStyle=v===0?'rgba(226,232,240,.4)':'rgba(148,163,184,.12)';x.setLineDash(v===0?[4,4]:[]);x.beginPath();x.moveTo(Lf,Y(v));x.lineTo(w-Rf,Y(v));x.stroke();x.setLineDash([]);x.fillStyle='#94a3b8';x.fillText(t,Lf-5,Y(v))});
+ x.textAlign='center';x.textBaseline='top';[0,3,6,9,12].forEach(m=>{x.fillStyle='#94a3b8';x.fillText(m+' bln',X(m),h-Bf+6)});
+ CFG.scen.forEach((f,i)=>{if(i===S.sc)return;const G=FIN(f);x.beginPath();x.moveTo(X(0),Y(-CFG.capex));x.lineTo(X(12*ez),Y(-CFG.capex+G.month*12*ez));x.strokeStyle=FCC[i];x.globalAlpha=.3;x.lineWidth=1.5;x.stroke();x.globalAlpha=1});
+ const G=FIN(CFG.scen[S.sc]),col=FCC[S.sc],ex=X(12*ez),ey=Y(-CFG.capex+G.month*12*ez);
+ x.beginPath();x.moveTo(X(0),Y(-CFG.capex));x.lineTo(ex,ey);x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.stroke();x.shadowBlur=0;
+ x.lineTo(ex,Y(0));x.lineTo(X(0),Y(0));x.closePath();const gd=x.createLinearGradient(0,Tf,0,h-Bf);gd.addColorStop(0,col+'40');gd.addColorStop(1,col+'05');x.fillStyle=gd;x.fill();
+ if(G.pay<=12*ez){const bx=X(G.pay);x.setLineDash([3,3]);x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.moveTo(bx,Y(0));x.lineTo(bx,Y(ymin));x.stroke();x.setLineDash([]);x.beginPath();x.arc(bx,Y(0),4.5,0,6.283);x.fillStyle='#0B1120';x.fill();x.strokeStyle=col;x.lineWidth=2;x.stroke();x.fillStyle=col;x.textAlign='left';x.textBaseline='bottom';x.fillText('impas '+nf(G.pay,1)+' bln',Math.min(w-70,bx+6),Y(0)-8)}
+ x.beginPath();x.arc(ex,ey,3.5,0,6.283);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.fill();x.shadowBlur=0;
+ if(S.fcM!=null&&pr>=1){const hx=X(S.fcM),v=-CFG.capex+G.month*S.fcM;x.strokeStyle='rgba(226,232,240,.35)';x.lineWidth=1;x.beginPath();x.moveTo(hx,Tf);x.lineTo(hx,h-Bf);x.stroke();x.beginPath();x.arc(hx,Y(v),4,0,6.283);x.fillStyle='#fff';x.fill();x.fillStyle='#e2e8f0';x.textAlign=hx>w/2?'right':'left';x.textBaseline='top';x.fillText('bln '+S.fcM+': '+(v<0?'-':'+')+'$'+nf(Math.abs(v)/1e6,2)+' jt',hx+(hx>w/2?-6:6),Tf+2)}}
 function ui(){const act=S.run&&S.smart,F=FIN(CFG.scen[S.sc]),sm=S.smart;
  UI.forEach(([id,fn,d,pre='',suf='',gate])=>{const el=$(id);if(gate&&!act){el.textContent='—';D[id]=0;return}const t=fn(),c=D[id]||0;D[id]=Math.abs(t-c)<.5*Math.pow(10,-d)?t:c+(t-c)*.12;el.textContent=pre+nf(D[id],d)+suf});
  $('vNptRate').textContent=sm?'jam · laju '+nf(F.nptAv,1)+' jam/hari':'jam · tidak ada pada mode konvensional';
@@ -433,7 +514,7 @@ function ui(){const act=S.run&&S.smart,F=FIN(CFG.scen[S.sc]),sm=S.smart;
  $('eRev').textContent=sm?'$'+nf(EZ('eRev',F.revDay))+'/hari':'—';$('eRevSub').textContent=sm?'$'+nf(CFG.revMonth)+'/bulan':'tidak ada';
  $('eCost').textContent=sm?'$'+nf(EZ('eCost',F.smart))+' vs $'+nf(F.conv):'$'+nf(F.conv)+'/hari';
  $('eMonth').textContent=sm?'$'+nf(EZ('eMonth',F.month)):'—';
- const y=EZ('eY1',F.y1/1e6,.05);$('eY1').textContent=sm?'≈ '+(y<0?'-':'+')+'$'+nf(Math.abs(y),1)+' juta':'—'}
+ const y=EZ('eY1',F.y1/1e6,.05);$('eY1').textContent=sm?'≈ '+(y<0?'-':'+')+'$'+nf(Math.abs(y),1)+' juta':'—';FC(F,sm)}
 (function L(){ui();requestAnimationFrame(L)})();
 const F0=FIN(1);$('asumsi').innerHTML=['Day rate: $'+nf(CFG.dayRate)+'/hari (kisaran $150.000–250.000)','NPT baseline (konvensional): '+nf(CFG.nptBase,1)+' jam/hari → $'+nf(F0.nc)+'/hari','NPT residual Smart TD: '+nf(CFG.nptSmart,1)+' jam/hari → $'+nf(F0.ns)+'/hari (NPT avoided '+nf(F0.nptAv,1)+' jam/hari)','Disposal & logistik (OSV + PPLI): $'+nf(CFG.disposal)+'/hari','OPEX unit TD + AI: $'+nf(CFG.opexTD)+'/hari','CAPEX: $'+nf(CFG.capex),'Pendapatan Recovered Oil & Clean Solids: $'+nf(CFG.revMonth)+'/bulan (≈ $'+nf(F0.revDay)+'/hari)','Emisi: '+CFG.co2Conv+' → '+CFG.co2Smart+' tCO₂/hari (estimasi skenario, net)','Setpoint AI default '+CFG.spDef+' °C (adaptif '+CFG.spMin+'–'+CFG.spMax+' °C), retensi '+CFG.retMin+'–'+CFG.retMax+' menit','Efisiensi pemisahan minyak: '+CFG.effLo+'–'+CFG.effHi+'% (berbasis literatur)','Seluruh asumsi di atas perlu divalidasi dengan data pilot.'].map(x=>'<li>'+x+'</li>').join('');
 applyMode();drawChart();
